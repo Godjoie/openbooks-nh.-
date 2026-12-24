@@ -13,11 +13,67 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 /* Request queue */
 .queue-stats{margin:16px 0}.queue-stats .statbox{min-width:125px}.queue-recommend{padding:14px 15px;background:#123752;border:1px solid #356487;border-radius:10px}.queue-recommend strong{font-size:16px;color:#d9efff}.queue-recommend p{font-size:13px;color:#bcd1e0;margin:5px 0 0}.queue-list{display:grid;gap:8px;margin:13px 0}.queue-item{border:1px solid #2b4d68;border-radius:10px;padding:12px 14px;background:#0e2337;min-width:0}.queue-item.chosen{border-color:#429ded;background:#13324d}.queue-item-title{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.gap-check{display:flex;align-items:center;gap:10px;cursor:pointer;flex:1;min-width:165px;font-size:14px;color:#f1f5fb}.gap-check input{width:19px;min-height:19px;height:19px;accent-color:#1688ff;flex:0 0 auto;margin:0}.queue-item-state{font-size:12px;font-weight:700;color:#b4c8d9;border:1px solid #42647d;border-radius:30px;padding:4px 8px;white-space:nowrap}.queue-item-state.ready{color:#9aefc0;border-color:#397a66;background:#133f39}.queue-item-state.waiting,.queue-item-state.prior{color:#ffe0a2;border-color:#826a37;background:#3a3020}.queue-item-state.received{color:#8acda9;border-color:#355d55}.queue-item p{margin:8px 0}.queue-item details{border:0;padding:0;margin:4px 0}.queue-item-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:9px}.queue-item-controls select{max-width:265px;width:100%;padding:7px 33px 7px 9px;font-size:13px;min-height:36px}.queue-item-controls label{min-width:190px;flex:0 1 240px}.queue-draft{padding:14px;margin-top:15px;border:1px solid #305573;background:#091a2a;border-radius:10px}.queue-draft textarea{min-height:230px;font-size:14px;line-height:1.55}.queue-draft button:disabled,.actions button:disabled,.panel button:disabled{opacity:.52;cursor:not-allowed}.queue-draft .actions{margin-top:10px}.queue-policy{margin:10px 0}.queue-item a{overflow-wrap:anywhere}#queueGroupInfo{margin-bottom:6px}#missing-requests{scroll-margin-top:90px}@media(max-width:600px){.queue-item{padding:11px}.queue-stats .statbox{min-width:120px}.queue-item-controls label{flex:1 1 100%}.queue-item-controls select{max-width:100%}.queue-draft{padding:11px}.queue-draft .actions .btn{width:100%}.queue-draft .panel-head{display:block}.queue-draft .panel-head .btn{margin-bottom:9px}}
+
+/* Stable phone layout: one section navigator, one vertical scroll surface. */
+.mobile-nav,.mobile-table-hint{display:none}
+@media(max-width:900px){
+  html{scroll-behavior:auto;scroll-padding-top:83px}
+  body{min-width:0;overflow-x:clip}
+  .top{position:sticky;top:0;z-index:30;flex-wrap:nowrap;gap:12px;min-width:0;padding:10px 15px}
+  .topnav{display:none}
+  .brand{min-width:0;flex:0 1 auto}
+  .mobile-nav{display:block;width:min(340px,48%);min-width:0;flex:0 1 340px}
+  .mobile-nav select{display:block;font-size:16px;min-height:44px;width:100%;max-width:100%;margin:0}
+  .layout,.main,.section,.grid,.panel,.heading,.statline,.statbox,.formgrid,.tablewrap{min-width:0;max-width:100%}
+  .sidebar{max-height:none;overflow:visible}
+  .sidebar nav{display:none}
+  .sidebar .filterblock{border:0;margin:0;padding:0;align-items:center}
+  .sidebar .filterblock .label{min-width:0}
+  .sidebar .filterblock select{max-width:100%;margin:3px 0 0}
+  .main [id],#missing-requests{scroll-margin-top:0}
+  .tablewrap{max-height:none;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;touch-action:pan-x pan-y;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+  .tablewrap table{width:100%}
+  .mobile-table-hint{display:block;margin:4px 0 8px;color:var(--muted);font-size:12px}
+  .chart,.chart canvas{touch-action:pan-y pinch-zoom}
+  .chart .tooltip{max-width:calc(100% - 12px);white-space:normal;overflow-wrap:anywhere}
+  .panel,.record,.callout,.source,.small{overflow-wrap:anywhere}
+  .panel-head>*,.section-title>*,.formgrid>*{min-width:0;max-width:100%}
+  .actions .btn{max-width:100%}
+  select,input,textarea,.panel-head select,.queue-item-controls select{font-size:16px}
+}
+@media(max-width:600px){
+  html{scroll-padding-top:110px}
+  .top{flex-direction:column;align-items:stretch;gap:7px;padding:8px 12px 9px}
+  .brand{gap:9px}
+  .brand strong{font-size:20px}
+  .brand small{font-size:11px}
+  .mark{width:36px;height:32px;flex:0 0 36px}
+  .mobile-nav{width:100%;flex:0 1 auto}
+  .mobile-nav select{min-height:42px;padding-top:7px;padding-bottom:7px}
+  .layout{padding:10px 10px 40px;gap:12px}
+  .sidebar{padding:10px}
+  .sidebar .filterblock{flex-wrap:nowrap;gap:10px}
+  .sidebar .filterblock>div{flex:0 0 auto}
+  .sidebar .filterblock .label{flex:1;min-width:0}
+  .sidebar .filterblock .selected-town{font-size:17px;margin:1px 0 0}
+  .sidebar .filterblock select{padding-left:8px;padding-right:30px}
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .metric .number{font-size:clamp(20px,6.3vw,27px)}
+  .metric .number,.statbox b{white-space:normal;overflow-wrap:anywhere}
+  .statline{gap:8px}
+  .statbox,.queue-stats .statbox{flex:1 1 135px;min-width:0;padding:10px}
+  .panel{padding:12px}
+  .barrow{grid-template-columns:minmax(70px,100px) minmax(24px,1fr) minmax(54px,69px);gap:7px}
+  .queue-item-controls label,.gap-check{min-width:0}
+  .section-title h2{overflow-wrap:anywhere}
+}
+@media(hover:none){.chart .tooltip.show{display:block}}
+
 </style>
 </head>
 <body>
 <a class="skip" href="#overview">Skip to dashboard</a>
-<header class="top"><div class="brand"><div class="mark" aria-hidden="true"></div><div><strong>OpenBooks <b>NH</b></strong><small>Public data · Clear analysis · Real results</small></div></div><nav class="topnav" aria-label="Main"><a href="#overview" class="active">Home</a><a href="#assessment">Schools</a><a href="#spending">Spending</a><a href="#pinkerton">Pinkerton</a><a href="#state-funding">State funding</a><a href="#taxes">Taxes</a><a href="#elections">Voting statistics</a><a href="#records">Explore</a><a href="https://openbooks-nh-community.jeff-lajoies-9508.chatgpt.site/" target="_blank" rel="noopener">Community ↗</a></nav></header>
+<header class="top"><div class="brand"><div class="mark" aria-hidden="true"></div><div><strong>OpenBooks <b>NH</b></strong><small>Public data · Clear analysis · Real results</small></div></div><nav class="topnav" aria-label="Main"><a href="#overview" class="active">Home</a><a href="#assessment">Schools</a><a href="#spending">Spending</a><a href="#pinkerton">Pinkerton</a><a href="#state-funding">State funding</a><a href="#taxes">Taxes</a><a href="#elections">Voting statistics</a><a href="#records">Explore</a><a href="https://openbooks-nh-community.jeff-lajoies-9508.chatgpt.site/" target="_blank" rel="noopener">Community ↗</a></nav><nav class="mobile-nav" aria-label="Mobile dashboard navigation"><select id="mobileSection" aria-label="Jump to dashboard section"><option value="">Jump to section…</option><option value="#overview">Overview</option><option value="#assessment">Assessment results</option><option value="#compare">Cost per pupil</option><option value="#enrollment">Enrollment</option><option value="#spending">Budgets & spending</option><option value="#administration">Administration</option><option value="#pinkerton">Pinkerton Academy</option><option value="#high-school-comparison">High school comparison</option><option value="#state-funding">State funding &amp; grants</option><option value="#taxes">Tax impact</option><option value="#property-studies">Property &amp; sales</option><option value="#elections">Voting statistics</option><option value="#records">Documents &amp; 91-A</option><option value="#missing-requests">Missing record queue</option><option value="#updates">Updates & corrections</option></select></nav></header>
 <div class="layout">
 <aside class="sidebar"><div class="filterblock"><div><span class="label">Community</span><div class="selected-town">Derry, NH</div></div><label class="label">Compare cost with<select id="peerSelect"><option>Hudson</option><option>Bedford</option><option>Hampstead</option><option>Deerfield</option><option>Londonderry</option><option>Pinkerton Academy</option></select></label></div><nav aria-label="Dashboard sections"><a class="active" href="#overview"><span class="navicon">▦</span>Overview</a><a href="#assessment"><span class="navicon">◒</span>Assessment results</a><a href="#compare"><span class="navicon">↔</span>Cost per pupil</a><a href="#enrollment"><span class="navicon">▥</span>Enrollment</a><a href="#spending"><span class="navicon">▤</span>Budgets & spending</a><a href="#administration"><span class="navicon">▧</span>Administration</a><a href="#pinkerton"><span class="navicon">▥</span>Pinkerton Academy</a><a href="#high-school-comparison"><span class="navicon">↔</span>High school comparison</a><a href="#state-funding"><span class="navicon">▤</span>State funding &amp; grants</a><a href="#taxes"><span class="navicon">⌂</span>Tax impact</a><a href="#property-studies"><span class="navicon">⌂</span>Property &amp; sales</a><a href="#elections"><span class="navicon">✓</span>Voting statistics</a><a href="#records"><span class="navicon">⌕</span>Documents &amp; 91-A</a><a href="#missing-requests"><span class="navicon">▤</span>Missing record queue</a><a href="#updates"><span class="navicon">◷</span>Updates & corrections</a><a href="https://openbooks-nh-community.jeff-lajoies-9508.chatgpt.site/" target="_blank" rel="noopener"><span class="navicon">✚</span>Public community ↗</a></nav><p class="note">Independent project · No advertising · No subscriptions. Dated extracts; use links to inspect the source records.</p></aside>
 <main class="main">
@@ -40,7 +96,7 @@
 <article class="panel"><h2>Student proficiency</h2><p class="subtitle">2024–25 official NHED district assessment; reading/math grades 3–8, science grades 5 and 8. Same rates printed on March 2026 ballot.</p><div class="chart" id="proficiencyChart"><canvas role="img" aria-label="ELA 47%, math 34%, science 34%"></canvas><div class="tooltip"></div></div><p class="source"><a href="https://www.derrynh.gov/DocumentCenter/View/251/March-10-2026---Town-and-School-Election-Results#page=3" target="_blank" rel="noopener">Official school election return, p. 3</a> · <a href="https://www.nhschoolfact.com/source-recovery/ff24730136cb.html" target="_blank" rel="noopener">NHED assessment CSV, preserved complete file</a> · <a href="#high-school-comparison">Compare Pinkerton and nearby high schools</a>.</p></article>
 <article class="panel"><div class="panel-head"><div><h2>District costs &amp; proficiency</h2><p class="subtitle">FY2023–24 cost per pupil · definitions distinguished</p></div><select id="costLevel" aria-label="Compare cost at grade level"><option value="total_usd">District / Academy</option><option value="elementary_usd">Elementary</option><option value="middle_usd">Middle</option><option value="high_usd">High school</option></select></div>
 <div class="statline"><div class="statbox"><small>FY28 Dec 3 draft · combined district</small><b>$118.00M</b></div><div class="statbox"><small>Pinkerton-related (included)</small><b>$31.63M</b><p class="small">26.81% of draft</p></div><div class="statbox"><small>Other district costs</small><b>$86.37M</b></div></div><p class="source">December 3, 2026 workshop draft; not final or actual. <a href="#combined-cost">Full combined and separate costs</a>.</p>
-<div class="tablewrap"><table><thead><tr><th>District / school</th><th>Span</th><th class="num">Reported cost / pupil</th><th>Outcome evidence</th></tr></thead><tbody id="peerTable"></tbody></table></div><p id="peerNote" class="source"></p><p class="source"><a href="https://ryecivicleague.org/wp-content/uploads/2025/11/NH-2024-Cost-per-Pupil.pdf" target="_blank" rel="noopener">NH DOE FY24 report copy</a> · <a href="https://drive.google.com/file/d/1_IAwUpRaYQXAVgUkblC6Vt8DR4zD7LvY/view" target="_blank" rel="noopener">Pinkerton FY27 narrative, p. 5</a>. Academy all-in is not the NH DOE operating measure; K–8 versus 9–12 is not a like-for-like comparison. <a href="#compare">More outcomes and grade-level comparisons</a>.</p></article>
+<p class="mobile-table-hint">Swipe wide tables sideways to see additional columns.</p><div class="tablewrap"><table><thead><tr><th>District / school</th><th>Span</th><th class="num">Reported cost / pupil</th><th>Outcome evidence</th></tr></thead><tbody id="peerTable"></tbody></table></div><p id="peerNote" class="source"></p><p class="source"><a href="https://ryecivicleague.org/wp-content/uploads/2025/11/NH-2024-Cost-per-Pupil.pdf" target="_blank" rel="noopener">NH DOE FY24 report copy</a> · <a href="https://drive.google.com/file/d/1_IAwUpRaYQXAVgUkblC6Vt8DR4zD7LvY/view" target="_blank" rel="noopener">Pinkerton FY27 narrative, p. 5</a>. Academy all-in is not the NH DOE operating measure; K–8 versus 9–12 is not a like-for-like comparison. <a href="#compare">More outcomes and grade-level comparisons</a>.</p></article>
 </div>
 <div class="grid three">
 <article class="panel"><h2>Property market</h2><p class="subtitle">Derry qualified sales · fiscal years 2021–2025</p><div class="statline"><div class="statbox"><small>FY2025 median sale</small><b>$506,500</b></div><div class="statbox"><small>Median change FY21–25</small><b class="amber">+55.8%</b></div></div><p class="source"><a href="#property-studies">Sales studies, revaluations and nearby towns</a>. Not individual property appreciation.</p></article>
@@ -122,10 +178,10 @@
 <script>
 const D=JSON.parse(document.getElementById('dataset').textContent),$=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,t=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[t])),usd=(n,d=0)=>n==null||n===''?'Unreported':Number(n).toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:d,maximumFractionDigits:d}),num=n=>n==null||n===''?'Unreported':Number(n).toLocaleString('en-US'),pct=n=>n==null?'Unreported':n+'%',signed=n=>n==null?'Unreported':(n>=0?'+':'−')+usd(Math.abs(n),2),link=(url,label='Source')=>url?'<a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(label)+'</a>':'Unreported';
 const color={blue:'#36a1ff',gold:'#f6cf57',purple:'#ad91ff',green:'#65e59d',teal:'#65ddcb',gray:'#7d9bb8'};
-const chartConfigs=new Map();
+const chartConfigs=new Map(),chartSizes=new Map();
 function drawChart(id,config){
  const e=document.getElementById(id),canvas=e.querySelector('canvas'),tip=e.querySelector('.tooltip'),r=e.getBoundingClientRect(),W=Math.max(r.width,150),H=Math.max(r.height,100),ratio=window.devicePixelRatio||1;
- canvas.width=W*ratio;canvas.height=H*ratio;const ctx=canvas.getContext('2d');ctx.scale(ratio,ratio);
+ chartSizes.set(id,[Math.round(r.width),Math.round(r.height),ratio].join(':'));canvas.width=Math.round(W*ratio);canvas.height=Math.round(H*ratio);const ctx=canvas.getContext('2d');ctx.scale(ratio,ratio);
  const L=config.left||48,R=12,T=12,B=34,pW=W-L-R,pH=H-T-B,max=config.max,ys=v=>T+pH-(v/max)*pH;
  let labels=config.labels, count=labels.length, positions=labels.map((x,i)=>config.type==='line'?(count===1?L+pW/2:L+10+i*(pW-20)/(count-1)):L+(i+.5)*pW/count);
  ctx.font='11px system-ui';ctx.textBaseline='middle';ctx.lineWidth=1;
@@ -142,13 +198,15 @@ function drawChart(id,config){
  }else{
   for(let i=0;i<count;i++){let width=Math.max(3,Math.min(46,pW/count/(config.stacked?1:series.length)*.72));let sum=0;series.forEach((s,j)=>{const v=s.values[i];if(v==null)return;const x=positions[i]-(config.stacked?width/2:series.length*width/2)+ (config.stacked?0:j*width);let from=config.stacked?sum:0,to=from+v;const y=ys(to),h=ys(from)-y;const g=ctx.createLinearGradient(0,y,0,y+Math.max(1,h));g.addColorStop(0,s.color);g.addColorStop(1,s.color+'75');ctx.fillStyle=g;ctx.fillRect(x,y,width-1,Math.max(1,h));sum+=v})}
  }
- function update(event){let pos=event.clientX-e.getBoundingClientRect().left,idx=positions.reduce((a,x,i)=>Math.abs(x-pos)<Math.abs(positions[a]-pos)?i:a,0);tip.innerHTML='<strong>'+esc(labels[idx])+'</strong>'+series.map(s=>'<div style="color:'+s.color+'">'+esc(s.name)+': '+esc(s.values[idx]==null?'Unreported':config.value(s.values[idx]))+'</div>').join('');tip.style.left=Math.max(3,Math.min(W-tip.offsetWidth-8,positions[idx]+8))+'px';tip.style.top='10px';tip.classList.add('show')}
- canvas.onpointermove=update;canvas.onpointerleave=()=>tip.classList.remove('show');
+ function update(event){let pos=event.clientX-e.getBoundingClientRect().left,idx=positions.reduce((a,x,i)=>Math.abs(x-pos)<Math.abs(positions[a]-pos)?i:a,0);tip.innerHTML='<strong>'+esc(labels[idx])+'</strong>'+series.map(s=>'<div style="color:'+s.color+'">'+esc(s.name)+': '+esc(s.values[idx]==null?'Unreported':config.value(s.values[idx]))+'</div>').join('');tip.classList.add('show');tip.style.left=Math.max(3,Math.min(W-tip.offsetWidth-8,positions[idx]+8))+'px';tip.style.top='10px'}
+ canvas.onpointermove=event=>{if(event.pointerType!=='touch')update(event)};canvas.onpointerdown=event=>{if(event.pointerType==='touch')tip.classList.remove('show')};canvas.onpointerup=event=>{if(event.pointerType==='touch')update(event)};canvas.onpointercancel=canvas.onpointerleave=()=>tip.classList.remove('show');
 }
 function chart(id,c){chartConfigs.set(id,c);drawChart(id,c)}
 function chartPct(id,labels,series,type='bar'){chart(id,{labels,series,type,max:100,axis:v=>v+'%',value:v=>v+'%'})}
 function chartMoney(id,labels,vals,max,name,area=true){chart(id,{labels,series:[{name,color:color.green,values:vals}],type:'line',max,area,axis:v=>'$'+Math.round(v/1e6)+'M',value:v=>usd(v)})}
-let resizeT;window.addEventListener('resize',()=>{clearTimeout(resizeT);resizeT=setTimeout(()=>chartConfigs.forEach((config,id)=>drawChart(id,config)),100)});
+let resizeT;function redrawChangedCharts(){chartConfigs.forEach((config,id)=>{const e=document.getElementById(id),r=e.getBoundingClientRect(),key=[Math.round(r.width),Math.round(r.height),window.devicePixelRatio||1].join(':');if(chartSizes.get(id)!==key)drawChart(id,config)})}
+window.addEventListener('resize',()=>{clearTimeout(resizeT);resizeT=setTimeout(redrawChangedCharts,140)});
+
 function peerCost(x,l){return x.academy_all_in_usd?(l==='total_usd'||l==='high_usd'?x.academy_all_in_usd:null):x[l]}
 function outcomeEvidence(x){if(x.district==='Derry Cooperative')return 'ELA 47% · Math 34% · Science 34%<br><span class="small">2024–25 NHED, grades 3–8 reading/math, 5 &amp; 8 science</span>';if(x.district==='Pinkerton Academy')return 'Reading 66% · Math 30% · Science 31%<br><span class="small">2024–25 grade 11; SAT mean 987 (spring 2026)</span>';return 'Unreported'}
 function peerCostLabel(x,l){let v=peerCost(x,l);return usd(v)+(x.academy_all_in_usd&&v!=null?'<br><span class="small">Academy all-in</span>':'')}
@@ -236,7 +294,9 @@ $('#copyDraft').onclick=async()=>{if(!$('#draftOutput').value){$('#copyStatus').
 function csv(rows){return rows.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\r\n')}
 $('#exportSAU').onclick=()=>download('OpenBooks-NH-SAU-matched-accounts.csv',csv([['Expense','Function','October PDF page','FY27 budget','FY28 draft','Change'],...D.sau.map(x=>[x.item,x.function,x.page,x.old,x.new,x.delta])]),'text/csv');
 $('#exportData').onclick=()=>download('OpenBooks-NH-published-data.json',JSON.stringify({status:'Published source-attributed data; unreported values are null',...D},null,2),'application/json');
-let allnav=[...document.querySelectorAll('.sidebar nav a[href^="#"],.topnav a[href^="#"]')];allnav.forEach(a=>a.addEventListener('click',()=>{allnav.forEach(x=>x.classList.toggle('active',x.hash===a.hash))}));if('IntersectionObserver'in window){let io=new IntersectionObserver(entries=>{const v=entries.filter(x=>x.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];if(v)allnav.forEach(a=>a.classList.toggle('active',a.hash==='#'+v.target.id))},{rootMargin:'-10% 0px -65% 0px',threshold:0});document.querySelectorAll('main>section').forEach(e=>io.observe(e))}
+const mobileSection=$('#mobileSection');
+mobileSection.addEventListener('change',()=>{const hash=mobileSection.value;mobileSection.value='';if(!hash)return;const target=document.getElementById(hash.slice(1));if(!target)return;if(window.location.hash===hash)target.scrollIntoView({block:'start',behavior:'auto'});else window.location.hash=hash});
+let allnav=[...document.querySelectorAll('.sidebar nav a[href^="#"],.topnav a[href^="#"]')];allnav.forEach(a=>a.addEventListener('click',()=>{allnav.forEach(x=>x.classList.toggle('active',x.hash===a.hash))}));if('IntersectionObserver'in window){let io=new IntersectionObserver(entries=>{const v=entries.filter(x=>x.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];if(v&&(!window.matchMedia||!window.matchMedia('(max-width:900px)').matches))allnav.forEach(a=>a.classList.toggle('active',a.hash==='#'+v.target.id))},{rootMargin:'-10% 0px -65% 0px',threshold:0});document.querySelectorAll('main>section').forEach(e=>io.observe(e))}
 /* Private, browser-local request planning. No external submission APIs. */
 const initialGaps=JSON.parse(document.getElementById('gapDataset').textContent);
 const queueStatuses={source:'Check published source',prior:'Check prior request',ready:'Draft candidate — review',waiting:'Sent / waiting',received:'Received / located',deferred:'Deferred'};
