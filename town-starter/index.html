@@ -36,8 +36,8 @@ function showAdoption(){
  if(row.facebook)$('adoptActions').append(linkButton('Local Facebook page',row.facebook,true));return}
  $('adoptStatus').textContent=name+' — no approved lead listed. Apply for review.';
  const title='Town adoption request: '+name+', NH';
- const body='Municipality: '+name+', NH\nPublic GitHub handle: \nPlanned public site URL (if known): \nI agree to the source-based editorial rules, one approved lead per town, my own hosting and AI billing, and local human review before publishing. I understand that this public request is not an approval.\nDo not include private information or keys.';
- $('adoptActions').append(linkButton('Request adoption','https://github.com/Godjoie/openbooks-nh.-/issues/new?title='+encodeURIComponent(title)+'&body='+encodeURIComponent(body)));
+ const body='@Godjoie — new town adoption request for your review.\n\nMunicipality: '+name+', NH\nPublic GitHub handle: \nPlanned public site URL (if known): \nI agree to the source-based editorial rules, one approved lead per town, my own hosting and AI billing, and local human review before publishing. I understand that this public request is not an approval.\nKeep the review mention above so the owner can receive the application alert. Do not include private information or keys.';
+ $('adoptActions').append(linkButton('Request adoption','https://github.com/Godjoie/openbooks-nh.-/issues/new?template=town-adoption.md&title='+encodeURIComponent(title)+'&body='+encodeURIComponent(body)));
  $('adoptActions').append(linkButton('Contact on Facebook','https://www.facebook.com/profile.php?id=61597662376092',true));
 }
 async function loadDirectory(){
